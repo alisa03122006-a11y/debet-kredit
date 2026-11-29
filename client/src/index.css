@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Тёмная тема — класс .dark на <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --text: #1A1D23;
+  --text-muted: #6B7280;
+  --debit: #2563EB;
+  --credit: #DC2626;
+  --brand: #4F46E5;
+  --brand-2: #7C3AED;
+  --success: #16A34A;
+  --error: #DC2626;
+  --warning: #D97706;
+  --border: #E5E7EB;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --lobby-tint: #E8EEFF;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0F1115;
+  --surface: #1A1D23;
+  --text: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --border: #2D3139;
+  --lobby-tint: #141A2E;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Все денежные суммы — моноширинный шрифт с табличными цифрами */
+.money {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+/* ─── Анимации: 150–250 мс, cubic-bezier(0.4, 0, 0.2, 1), без bounce ─── */
+
+@keyframes dk-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dk-screen-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dk-pulse-once {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes dk-timer-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes dk-row-reveal {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dk-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up { animation: dk-fade-up 250ms var(--ease) both; }
+.animate-screen-in { animation: dk-screen-in 250ms var(--ease) both; }
+.animate-fade-in { animation: dk-fade-in 200ms var(--ease) both; }
+.animate-pulse-once { animation: dk-pulse-once 400ms var(--ease) 1; }
+.animate-timer-pulse { animation: dk-timer-pulse 1s var(--ease) infinite; }
+.animate-row-reveal { animation: dk-row-reveal 250ms var(--ease) both; }
+.animate-spin-slow { animation: dk-spin 900ms linear infinite; }
+
+/* Карточки: hover поднимает на 2px и усиливает тень */
+.dk-lift {
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), opacity 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+.dk-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* Мягкий градиент лобби: от --bg к лёгкому синему */
+.dk-lobby-bg {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, var(--lobby-tint), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--lobby-tint) 100%);
+}
+
+.dk-final-bg {
+  background: linear-gradient(135deg, var(--brand) 0%, #7C3AED 100%);
+}
+
+.dk-winner-row {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, #F59E0B 18%, transparent) 0%,
+    color-mix(in srgb, var(--brand) 10%, transparent) 100%);
+}
+
+/* На время снимка «Поделиться результатом» анимации выключены */
+.dk-capturing,
+.dk-capturing * {
+  animation: none !important;
+  transition: none !important;
+}
+/* Фон картинки-результата: тот же градиент, что и у экрана */
+.dk-capturing {
+  background: linear-gradient(135deg, var(--brand) 0%, #7C3AED 100%);
+}
+
+/* Тонкий скроллбар для списков */
+.dk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
